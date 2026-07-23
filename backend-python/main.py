@@ -22,7 +22,7 @@ class MetricDB(Base):
 # Create tables if they don't exist
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="RJ Lee Enterprise API", version="1.0.0")
+app = FastAPI(title="MR Enterprise API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -57,3 +57,52 @@ def get_metrics():
         metrics = db.query(MetricDB).all()
     db.close()
     return metrics
+
+class TrafficData(BaseModel):
+    name: str
+    requests: int
+    errors: int
+
+@app.get("/api/v1/analytics/traffic", response_model=list[TrafficData])
+def get_traffic():
+    # Mock time-series data for the analytics line chart
+    return [
+        {"name": "Mon", "requests": 4000, "errors": 240},
+        {"name": "Tue", "requests": 3000, "errors": 139},
+        {"name": "Wed", "requests": 2000, "errors": 980},
+        {"name": "Thu", "requests": 2780, "errors": 390},
+        {"name": "Fri", "requests": 1890, "errors": 480},
+        {"name": "Sat", "requests": 2390, "errors": 380},
+        {"name": "Sun", "requests": 3490, "errors": 430},
+    ]
+
+class ProfileSettings(BaseModel):
+    name: str
+    email: str
+    notificationsEnabled: bool
+
+@app.post("/api/v1/settings/profile")
+def update_profile(settings: ProfileSettings):
+    # In a real app, this would update the database
+    return {"status": "success", "message": "Profile updated successfully", "data": settings}
+
+# --- iOS/Swift Dedicated Endpoints ---
+
+class IosSyncData(BaseModel):
+    last_sync_timestamp: int
+    platform: str = "iOS"
+
+@app.get("/api/v1/ios/sync", response_model=dict)
+def ios_sync():
+    """
+    Highly optimized, strict JSON payload designed specifically for 
+    Swift/Codable consumption on iOS devices.
+    """
+    return {
+        "sync_status": "UP_TO_DATE",
+        "server_time": 1721832000,
+        "pending_migrations": False,
+        "ios_features_enabled": ["native_push", "biometrics"]
+    }
+
+

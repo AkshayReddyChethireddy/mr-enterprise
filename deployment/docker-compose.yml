@@ -1,6 +1,13 @@
 version: '3.8'
 
 services:
+  backend-php:
+    image: php:8.2-apache
+    volumes:
+      - ../backend-php:/var/www/html
+    ports:
+      - "18001:80"
+
   db:
     image: postgres:15-alpine
     environment:
@@ -17,7 +24,7 @@ services:
       context: ../backend-python
       dockerfile: ../deployment/backend-python.Dockerfile
     ports:
-      - "8000:8000"
+      - "18000:8000"
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@db:5432/enterprise_db
     depends_on:
@@ -29,7 +36,7 @@ services:
       context: ../frontend-react
       dockerfile: ../deployment/frontend.Dockerfile
     ports:
-      - "80:80"
+      - "18080:80"
     depends_on:
       - backend-python
     restart: always

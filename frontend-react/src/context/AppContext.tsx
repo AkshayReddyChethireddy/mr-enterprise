@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode, type FC } from 'react';
 
 interface AppState {
   theme: 'light' | 'dark';
@@ -18,7 +18,7 @@ const defaultState: AppState = {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const AppProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const [state, setState] = useState<AppState>(defaultState);
 
   const setTheme = (theme: 'light' | 'dark') => setState((prev) => ({ ...prev, theme }));
