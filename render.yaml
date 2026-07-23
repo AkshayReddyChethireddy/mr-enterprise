@@ -1,7 +1,6 @@
 databases:
   - name: mr-enterprise-db
     databaseName: enterprise_db
-    user: postgres
     plan: free
 
 services:
